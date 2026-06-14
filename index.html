@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Tally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── View: List ───────────────────────────────────────────────────────── -->
+  <div id="view-list" class="view">
+    <header class="app-header">
+      <h1 class="app-title">Tally</h1>
+      <button id="btn-new" class="btn-icon" aria-label="New timer" title="New timer">+</button>
+    </header>
+    <div id="timer-list" class="timer-list"></div>
+    <div id="list-empty" class="empty-state hidden">
+      <p>No timers yet.</p>
+      <p>Tap <strong>+</strong> to create your first one.</p>
+    </div>
+  </div>
+
+  <!-- ── View: New timer ──────────────────────────────────────────────────── -->
+  <div id="view-new" class="view hidden">
+    <header class="app-header">
+      <button id="btn-cancel-new" class="btn-back" aria-label="Cancel">&#8592;</button>
+      <h2 class="view-title">New Timer</h2>
+    </header>
+    <form id="form-new" class="form-card">
+      <div class="field">
+        <label for="input-name">Name</label>
+        <input id="input-name" type="text" placeholder="e.g. Status Meeting 6/13" autocomplete="off" required maxlength="120">
+      </div>
+      <div class="field">
+        <label for="input-desc">Description <span class="label-opt">(optional)</span></label>
+        <textarea id="input-desc" placeholder="Notes about this timer…" rows="3" maxlength="500"></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Create Timer</button>
+    </form>
+  </div>
+
+  <!-- ── View: Detail ─────────────────────────────────────────────────────── -->
+  <div id="view-detail" class="view hidden">
+    <header class="app-header">
+      <button id="btn-back-detail" class="btn-back" aria-label="Back">&#8592;</button>
+      <h2 class="view-title" id="detail-title"></h2>
+      <button id="btn-run-again" class="btn-secondary">Run Again</button>
+    </header>
+    <p id="detail-desc" class="detail-desc"></p>
+    <div id="run-history" class="run-history"></div>
+    <div id="history-empty" class="empty-state hidden">
+      <p>No runs yet.</p>
+      <p>Tap <strong>Run Again</strong> to start.</p>
+    </div>
+  </div>
+
+  <!-- ── View: Run ────────────────────────────────────────────────────────── -->
+  <div id="view-run" class="view hidden">
+    <header class="app-header">
+      <button id="btn-back-run" class="btn-back" aria-label="Back">&#8592;</button>
+      <h2 class="view-title" id="run-title"></h2>
+    </header>
+    <div class="run-display">
+      <div id="run-elapsed" class="elapsed">0:00.0</div>
+      <div id="run-state-label" class="state-label">Ready</div>
+    </div>
+    <div class="run-controls" id="run-controls"></div>
+    <div class="splits-list" id="splits-list"></div>
+  </div>
+
+  <!-- ── Label bottom sheet ───────────────────────────────────────────────── -->
+  <div id="label-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-heading">
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet-panel">
+      <p class="sheet-heading" id="sheet-heading">Label this segment</p>
+      <input
+        id="sheet-input"
+        class="sheet-input"
+        type="text"
+        placeholder="e.g. Elaine, Opening remarks…"
+        autocomplete="off"
+        maxlength="80"
+      >
+      <div class="sheet-actions">
+        <button class="btn-ghost" id="sheet-cancel">Skip</button>
+        <button class="btn-primary" id="sheet-confirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
